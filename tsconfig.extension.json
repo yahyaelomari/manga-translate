@@ -1,0 +1,11 @@
+/* Type-checking config for the non-Angular extension bundles (content script, background). */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/extension",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": ["chrome"]
+  },
+  "include": ["src/background/**/*.ts", "src/content-script/**/*.ts"]
+}

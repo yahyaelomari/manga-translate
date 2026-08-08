@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Manga Translate",
+  "version": "0.0.1",
+  "description": "Reads translated manga chapters with hover translations in the languages you choose.",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://asurascans.com/*"],
+      "js": ["content-script.js"]
+    }
+  ]
+}
