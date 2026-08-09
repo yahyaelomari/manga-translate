@@ -1,0 +1,59 @@
+<form
+  [formGroup]="form"
+  (ngSubmit)="submit()"
+  class="flex flex-col gap-3 rounded-lg border border-gray-200 p-4"
+>
+  <div class="flex flex-col gap-1">
+    <label for="name" class="text-sm font-medium text-gray-700">Name</label>
+    <input
+      id="name"
+      type="text"
+      formControlName="name"
+      placeholder="Asura Scans"
+      class="rounded border border-gray-300 px-3 py-1.5 text-sm"
+    />
+  </div>
+
+  <div class="flex flex-col gap-1">
+    <label for="urlPattern" class="text-sm font-medium text-gray-700">URL pattern (regex)</label>
+    <input
+      id="urlPattern"
+      type="text"
+      formControlName="urlPattern"
+      placeholder="https://asurascans\.com/.*"
+      class="rounded border border-gray-300 px-3 py-1.5 text-sm font-mono"
+    />
+  </div>
+
+  <div class="flex gap-3">
+    <div class="flex flex-1 flex-col gap-1">
+      <label for="minImageWidthPx" class="text-sm font-medium text-gray-700"
+        >Min image width (px)</label
+      >
+      <input
+        id="minImageWidthPx"
+        type="number"
+        formControlName="minImageWidthPx"
+        class="rounded border border-gray-300 px-3 py-1.5 text-sm"
+      />
+    </div>
+    <div class="flex flex-1 flex-col gap-1">
+      <label for="minImageHeightPx" class="text-sm font-medium text-gray-700"
+        >Min image height (px)</label
+      >
+      <input
+        id="minImageHeightPx"
+        type="number"
+        formControlName="minImageHeightPx"
+        class="rounded border border-gray-300 px-3 py-1.5 text-sm"
+      />
+    </div>
+  </div>
+
+  <button
+    type="submit"
+    class="self-start rounded bg-blue-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-blue-700"
+  >
+    Add site
+  </button>
+</form>

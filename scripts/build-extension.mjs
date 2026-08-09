@@ -1,5 +1,6 @@
+import { execSync } from 'node:child_process';
+import { cp, copyFile, mkdir, rm } from 'node:fs/promises';
 import { build } from 'esbuild';
-import { mkdir, copyFile, rm } from 'node:fs/promises';
 
 const outDir = 'dist-extension';
 
@@ -18,6 +19,11 @@ await build({
   target: 'chrome110',
   sourcemap: true,
 });
+
+// base-href is relative because this build gets served from dist-extension/options/,
+// not from the site root ng build assumes by default
+execSync('npx ng build --base-href ./', { stdio: 'inherit' });
+await cp('dist/manga-translate/browser', `${outDir}/options`, { recursive: true });
 
 await copyFile('manifest.json', `${outDir}/manifest.json`);
 

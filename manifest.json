@@ -3,6 +3,7 @@
   "name": "Manga Translate",
   "version": "0.0.1",
   "description": "Reads translated manga chapters with hover translations in the languages you choose.",
+  "permissions": ["storage"],
   "background": {
     "service_worker": "background.js"
   },
@@ -11,5 +12,9 @@
       "matches": ["https://asurascans.com/*"],
       "js": ["content-script.js"]
     }
-  ]
+  ],
+  "options_ui": {
+    "page": "options/index.html",
+    "open_in_tab": true
+  }
 }

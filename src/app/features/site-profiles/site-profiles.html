@@ -1,0 +1,33 @@
+<section class="flex flex-col gap-6">
+  <div>
+    <h2 class="text-base font-semibold text-gray-900">Site profiles</h2>
+    <p class="text-sm text-gray-500">
+      Sites the extension watches for chapter pages, and how to spot a real page image on each
+      one.
+    </p>
+  </div>
+
+  @if (profiles().length) {
+    <ul class="flex flex-col gap-2">
+      @for (profile of profiles(); track profile.id) {
+        <li class="flex items-center justify-between rounded border border-gray-200 px-3 py-2 text-sm">
+          <div>
+            <p class="font-medium text-gray-900">{{ profile.name }}</p>
+            <p class="font-mono text-xs text-gray-500">{{ profile.urlPattern }}</p>
+          </div>
+          <button
+            type="button"
+            (click)="removeProfile(profile.id)"
+            class="text-sm text-red-600 hover:text-red-700"
+          >
+            Remove
+          </button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="text-sm text-gray-500">No sites configured yet.</p>
+  }
+
+  <app-site-profile-form (add)="addProfile($event)" />
+</section>
