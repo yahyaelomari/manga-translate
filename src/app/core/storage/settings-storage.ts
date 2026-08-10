@@ -1,9 +1,10 @@
 import { Injectable } from '@angular/core';
 import { SiteProfile } from '../../../shared/models/site-profile';
 import { UserSettings } from '../../../shared/models/user-settings';
-
-const USER_SETTINGS_KEY = 'userSettings';
-const SITE_PROFILES_KEY = 'siteProfiles';
+import {
+  SITE_PROFILES_STORAGE_KEY as SITE_PROFILES_KEY,
+  USER_SETTINGS_STORAGE_KEY as USER_SETTINGS_KEY,
+} from '../../../shared/storage-keys';
 
 // What a brand new install starts with, before you've touched the options page
 const DEFAULT_USER_SETTINGS: UserSettings = {
